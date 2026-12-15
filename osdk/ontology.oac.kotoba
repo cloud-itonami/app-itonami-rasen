@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-rasen
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.rasengenomeobservation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-rasen")
+  (:iri-base "https://itonami.cloud/ns/rasen-genome-observation#")
+
+  (class :rasen-genome-observation/GeneNode
+    (:extends [:kotoba/Resource])
+    (:implements [:rasen-genome-observation/DomainGovernedArtifact])
+    (:primary-key :rasen-genome-observation/entityId)
+    (:required [:rasen-genome-observation/entityId :rasen-genome-observation/geneSymbol :rasen-genome-observation/ensemblId :rasen-genome-observation/chromosome :rasen-genome-observation/startPosition :rasen-genome-observation/endPosition :rasen-genome-observation/isReference])
+    (:invariant "No individual genotype may be stored, diagnosed, rated, or used for insurance, employment, forensic, or eugenic decisions within the rasen a")
+    (:meaning "governance"))
+
+  (class :rasen-genome-observation/VariantRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rasen-genome-observation/DomainGovernedArtifact])
+    (:primary-key :rasen-genome-observation/entityId)
+    (:required [:rasen-genome-observation/entityId :rasen-genome-observation/rsId :rasen-genome-observation/chromosome :rasen-genome-observation/position :rasen-genome-observation/refAllele :rasen-genome-observation/altAllele :rasen-genome-observation/gnomadFrequency])
+    (:invariant "Network ingest and publication remain outward-gated; no data leaves the actor without explicit Council and operator approval.")
+    (:meaning "governance"))
+
+  (class :rasen-genome-observation/CoverageReport
+    (:extends [:kotoba/Resource])
+    (:implements [:rasen-genome-observation/DomainGovernedArtifact])
+    (:primary-key :rasen-genome-observation/entityId)
+    (:required [:rasen-genome-observation/entityId :rasen-genome-observation/reportId :rasen-genome-observation/regionStart :rasen-genome-observation/regionEnd :rasen-genome-observation/meanDepth :rasen-genome-observation/coveragePercent :rasen-genome-observation/generatedAt])
+    (:invariant "Ledger shards are append-only and immutable once sealed; archived shards retain their content hash for provenance verification.")
+    (:meaning "integrity"))
+
+  (class :rasen-genome-observation/LedgerShard
+    (:extends [:kotoba/Resource])
+    (:implements [:rasen-genome-observation/DomainGovernedArtifact])
+    (:primary-key :rasen-genome-observation/entityId)
+    (:required [:rasen-genome-observation/entityId :rasen-genome-observation/shardIndex :rasen-genome-observation/datomCount :rasen-genome-observation/contentHash :rasen-genome-observation/isArchived :rasen-genome-observation/archivedAt])
+    (:invariant "EDN is the canonical data format; JSON is permitted only as external wire fixtures under wire/ and never as a primary store.")
+    (:meaning "data-governance"))
+
+  (class :rasen-genome-observation/PublicationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rasen-genome-observation/DomainGovernedArtifact])
+    (:primary-key :rasen-genome-observation/entityId)
+    (:required [:rasen-genome-observation/entityId :rasen-genome-observation/publicationId :rasen-genome-observation/kotobaseRef :rasen-genome-observation/cid :rasen-genome-observation/isApproved :rasen-genome-observation/approvedBy :rasen-genome-observation/publishedAt])
+    (:invariant "Rasen functions as the public aggregate-genetics observation organ within the Tamaki artificial organism; it may integrate reference evidenc")
+    (:meaning "architectural"))
+
+  (class :rasen-genome-observation/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:rasen-genome-observation/DomainGovernedArtifact])
+    (:primary-key :rasen-genome-observation/entityId)
+    (:required [:rasen-genome-observation/entityId :rasen-genome-observation/postId :rasen-genome-observation/content :rasen-genome-observation/state :rasen-genome-observation/isPublic])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A state-machine-managed public communication artifact emitted by the rasen social cell."))
+
+  (relation :rasen-genome-observation/geneHasVariant
+    (:from :rasen-genome-observation/GeneNode)
+    (:to :rasen-genome-observation/VariantRecord)
+    (:foreign-key :rasen-genome-observation/entityId))
+
+  (relation :rasen-genome-observation/variantHasCoverage
+    (:from :rasen-genome-observation/VariantRecord)
+    (:to :rasen-genome-observation/CoverageReport)
+    (:foreign-key :rasen-genome-observation/entityId))
+
+  (relation :rasen-genome-observation/ledgerShardContainsDatom
+    (:from :rasen-genome-observation/LedgerShard)
+    (:to :rasen-genome-observation/PublicationRecord)
+    (:foreign-key :rasen-genome-observation/entityId))
+
+  (relation :rasen-genome-observation/publicationReferencesGene
+    (:from :rasen-genome-observation/PublicationRecord)
+    (:to :rasen-genome-observation/GeneNode)
+    (:foreign-key :rasen-genome-observation/entityId))
+
+  (relation :rasen-genome-observation/socialPostReferencesPublication
+    (:from :rasen-genome-observation/SocialPost)
+    (:to :rasen-genome-observation/PublicationRecord)
+    (:foreign-key :rasen-genome-observation/entityId))
+
+  (action :rasen-genome-observation/ingest-reference-evidence
+    (:target :rasen-genome-observation/GeneNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest public reference gene evidence from GO, Reactome, or ClinVar sources into the genome graph. Offline mode supported via --offline --no-pin."))
+
+  (action :rasen-genome-observation/emit-datom-ledger
+    (:target :rasen-genome-observation/LedgerShard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emit a new datom entry into the append-only ledger shard for genome-graph provenance tracking."))
+
+  (action :rasen-genome-observation/archive-ledger-shard
+    (:target :rasen-genome-observation/LedgerShard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archive a completed ledger shard to cold storage, computing and recording its content hash."))
+
+  (action :rasen-genome-observation/publish-kotobase-artifact
+    (:target :rasen-genome-observation/PublicationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish an aggregate-genetics artifact to KotobaBase, gated by Council and operator approval."))
+
+  (action :rasen-genome-observation/transition-social-post-state
+    (:target :rasen-genome-observation/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance a social post through its state machine: draft → pending → published → archived."))
+
+  (action :rasen-genome-observation/generate-coverage-report
+    (:target :rasen-genome-observation/CoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a sequencing coverage report for a specified genomic region using rasen.methods.coverage_report."))
+
+)
