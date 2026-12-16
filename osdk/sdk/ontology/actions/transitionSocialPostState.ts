@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace transitionSocialPostState {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    content: {
-      displayName: 'Content';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,23 +53,29 @@ export namespace transitionSocialPostState {
       nullable: false;
       type: 'string';
     };
-    isPublic: {
-      displayName: 'IsPublic';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    postId: {
-      displayName: 'PostId';
+    postState: {
+      displayName: 'PostState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    state: {
-      displayName: 'State';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    transitionCount: {
+      displayName: 'TransitionCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +92,12 @@ export namespace transitionSocialPostState {
   };
 
   /**
-   * Advance a social post through its state machine: draft → pending → published → archived.
+   * Advance a SocialPost through its state machine via governed transition rules.
    */
   export interface Params {
-    readonly content: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +109,13 @@ export namespace transitionSocialPostState {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly postId: ActionParam.PrimitiveType<'string'>;
+    readonly postState: ActionParam.PrimitiveType<'string'>;
 
-    readonly state: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly transitionCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace transitionSocialPostState {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advance a social post through its state machine: draft → pending → published → archived.
+     * Advance a SocialPost through its state machine via governed transition rules.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transitionSocialPostState.Params,
@@ -124,28 +140,30 @@ export namespace transitionSocialPostState {
 }
 
 /**
- * Advance a social post through its state machine: draft → pending → published → archived.
+ * Advance a SocialPost through its state machine via governed transition rules.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} content
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublic]
- * @param {ActionParam.PrimitiveType<"string">} postId
- * @param {ActionParam.PrimitiveType<"string">} state
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} postState
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} transitionCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface transitionSocialPostState extends ActionDefinition<transitionSocialPostState.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transitionSocialPostState';
-    description: 'Advance a social post through its state machine: draft → pending → published → archived.';
+    description: 'Advance a SocialPost through its state machine via governed transition rules.';
     displayName: 'Transition Social Post State';
     modifiedEntities: {
       SocialPost: {

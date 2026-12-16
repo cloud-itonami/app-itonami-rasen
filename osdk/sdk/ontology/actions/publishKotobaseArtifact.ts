@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishKotobaseArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvedBy: {
-      displayName: 'ApprovedBy';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    cid: {
-      displayName: 'Cid';
+    artifactType: {
+      displayName: 'ArtifactType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,20 +53,14 @@ export namespace publishKotobaseArtifact {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    kotobaseRef: {
-      displayName: 'KotobaseRef';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    publicationId: {
-      displayName: 'PublicationId';
+    publicationCid: {
+      displayName: 'PublicationCid';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,8 +68,14 @@ export namespace publishKotobaseArtifact {
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +92,12 @@ export namespace publishKotobaseArtifact {
   };
 
   /**
-   * Publish an aggregate-genetics artifact to KotobaBase, gated by Council and operator approval.
+   * Create a PublicationRecord for a validated Kotobase artifact with egress posture and validation digest binding.
    */
   export interface Params {
-    readonly approvedBy?: ActionParam.PrimitiveType<'string'> | null;
+    readonly artifactType: ActionParam.PrimitiveType<'string'>;
 
-    readonly cid: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +109,13 @@ export namespace publishKotobaseArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly kotobaseRef: ActionParam.PrimitiveType<'string'>;
+    readonly publicationCid: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace publishKotobaseArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish an aggregate-genetics artifact to KotobaBase, gated by Council and operator approval.
+     * Create a PublicationRecord for a validated Kotobase artifact with egress posture and validation digest binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishKotobaseArtifact.Params,
@@ -140,31 +140,31 @@ export namespace publishKotobaseArtifact {
 }
 
 /**
- * Publish an aggregate-genetics artifact to KotobaBase, gated by Council and operator approval.
+ * Create a PublicationRecord for a validated Kotobase artifact with egress posture and validation digest binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [approvedBy]
- * @param {ActionParam.PrimitiveType<"string">} cid
+ * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} kotobaseRef
- * @param {ActionParam.PrimitiveType<"string">} publicationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationCid
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishKotobaseArtifact extends ActionDefinition<publishKotobaseArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishKotobaseArtifact';
-    description: 'Publish an aggregate-genetics artifact to KotobaBase, gated by Council and operator approval.';
-    displayName: 'Publish KotobaBase Artifact';
+    description: 'Create a PublicationRecord for a validated Kotobase artifact with egress posture and validation digest binding.';
+    displayName: 'Publish Kotobase Artifact';
     modifiedEntities: {
       PublicationRecord: {
         created: true;

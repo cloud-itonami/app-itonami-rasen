@@ -17,15 +17,17 @@ import type {
 
 export namespace LedgerShard {
   export type PropertyKeys =
-    | 'archivedAt'
-    | 'contentHash'
+    | 'archived'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'datomCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isArchived'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'shardIndex'
     | 'updatedAt'
     | 'validationDigest';
@@ -38,15 +40,21 @@ export namespace LedgerShard {
     /**
      *   property status: active
      *
-     *   display name: 'ArchivedAt'
+     *   display name: 'Archived'
      */
-    readonly archivedAt: $PropType['timestamp'] | undefined;
+    readonly archived: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +94,15 @@ export namespace LedgerShard {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isArchived: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface LedgerShard extends $ObjectTypeDefinition {
     strictProps: LedgerShard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LedgerShard';
-    description: 'An immutable shard of the append-only datom ledger used for genome-graph provenance tracking.';
+    description: 'An immutable datom ledger shard containing append-only observation records, archived via shard_archive.';
     displayName: 'Ledger Shard';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface LedgerShard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       publicationRecords: $ObjectMetadata.Link<PublicationRecord, true>;
@@ -161,15 +175,21 @@ export interface LedgerShard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArchivedAt'
+       *   display name: 'Archived'
        */
-      archivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      archived: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'CanonicalTargetId'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +229,15 @@ export interface LedgerShard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
+       *   display name: 'OntologyVerificationState'
        */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

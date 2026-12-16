@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CoverageReport,
   GeneNode,
+  RepositoryAnchor,
   LedgerShard,
+  SekaiShushuDomain,
   PublicationRecord,
   SocialPost,
   VariantRecord,

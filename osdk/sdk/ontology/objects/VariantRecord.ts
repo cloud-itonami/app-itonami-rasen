@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GeneNode } from './GeneNode.js';
-import type { CoverageReport } from './CoverageReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +18,7 @@ import type {
 export namespace VariantRecord {
   export type PropertyKeys =
     | 'altAllele'
+    | 'canonicalTargetId'
     | 'chromosome'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,14 +26,15 @@ export namespace VariantRecord {
     | 'executionMode'
     | 'gnomadFrequency'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'position'
     | 'refAllele'
+    | 'repositoryAnchorId'
     | 'rsId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coverageReports: CoverageReport.ObjectSet;
     readonly geneNode: $SingleLinkAccessor<GeneNode>;
   }
 
@@ -44,6 +45,12 @@ export namespace VariantRecord {
      *   display name: 'AltAllele'
      */
     readonly altAllele: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,6 +96,12 @@ export namespace VariantRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Position'
      */
     readonly position: $PropType['integer'] | undefined;
@@ -98,6 +111,12 @@ export namespace VariantRecord {
      *   display name: 'RefAllele'
      */
     readonly refAllele: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +165,7 @@ export interface VariantRecord extends $ObjectTypeDefinition {
     strictProps: VariantRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VariantRecord';
-    description: 'A public aggregate variant entry with population-level frequency data, never linked to individual genotypes.';
+    description: 'A population-level variant observation with aggregate frequency data; never linked to individual genotypes.';
     displayName: 'Variant Record';
     icon: {
       type: 'blueprint';
@@ -155,13 +174,12 @@ export interface VariantRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageReports: $ObjectMetadata.Link<CoverageReport, true>;
       geneNode: $ObjectMetadata.Link<GeneNode, false>;
     };
     pluralDisplayName: '';
@@ -174,6 +192,12 @@ export interface VariantRecord extends $ObjectTypeDefinition {
        *   display name: 'AltAllele'
        */
       altAllele: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,6 +243,12 @@ export interface VariantRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Position'
        */
       position: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -228,6 +258,12 @@ export interface VariantRecord extends $ObjectTypeDefinition {
        *   display name: 'RefAllele'
        */
       refAllele: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace archiveLedgerShard {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    archivedAt: {
-      displayName: 'ArchivedAt';
+    archived: {
+      displayName: 'Archived';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    contentHash: {
-      displayName: 'ContentHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +65,17 @@ export namespace archiveLedgerShard {
       nullable: false;
       type: 'string';
     };
-    isArchived: {
-      displayName: 'IsArchived';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     shardIndex: {
       displayName: 'ShardIndex';
@@ -86,12 +98,14 @@ export namespace archiveLedgerShard {
   };
 
   /**
-   * Archive a completed ledger shard to cold storage, computing and recording its content hash.
+   * Mark a LedgerShard as archived after its datoms have been committed to the immutable ledger.
    */
   export interface Params {
-    readonly archivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly archived?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,7 +119,9 @@ export namespace archiveLedgerShard {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly shardIndex: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +133,7 @@ export namespace archiveLedgerShard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Archive a completed ledger shard to cold storage, computing and recording its content hash.
+     * Mark a LedgerShard as archived after its datoms have been committed to the immutable ledger.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: archiveLedgerShard.Params,
@@ -132,21 +148,23 @@ export namespace archiveLedgerShard {
 }
 
 /**
- * Archive a completed ledger shard to cold storage, computing and recording its content hash.
+ * Mark a LedgerShard as archived after its datoms have been committed to the immutable ledger.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [archivedAt]
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"boolean">} [archived]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} datomCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} shardIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace archiveLedgerShard {
 export interface archiveLedgerShard extends ActionDefinition<archiveLedgerShard.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'archiveLedgerShard';
-    description: 'Archive a completed ledger shard to cold storage, computing and recording its content hash.';
+    description: 'Mark a LedgerShard as archived after its datoms have been committed to the immutable ledger.';
     displayName: 'Archive Ledger Shard';
     modifiedEntities: {
       LedgerShard: {

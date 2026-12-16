@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestReferenceEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    altAllele: {
+      displayName: 'AltAllele';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chromosome: {
       displayName: 'Chromosome';
       multiplicity: false;
@@ -29,18 +41,6 @@ export namespace ingestReferenceEvidence {
       nullable: false;
       type: 'boolean';
     };
-    endPosition: {
-      displayName: 'EndPosition';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    ensemblId: {
-      displayName: 'EnsemblId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
@@ -53,11 +53,11 @@ export namespace ingestReferenceEvidence {
       nullable: false;
       type: 'string';
     };
-    geneSymbol: {
-      displayName: 'GeneSymbol';
+    gnomadFrequency: {
+      displayName: 'GnomadFrequency';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,17 +65,35 @@ export namespace ingestReferenceEvidence {
       nullable: false;
       type: 'string';
     };
-    isReference: {
-      displayName: 'IsReference';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    startPosition: {
-      displayName: 'StartPosition';
+    position: {
+      displayName: 'Position';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    refAllele: {
+      displayName: 'RefAllele';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rsId: {
+      displayName: 'RsId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +110,36 @@ export namespace ingestReferenceEvidence {
   };
 
   /**
-   * Ingest public reference gene evidence from GO, Reactome, or ClinVar sources into the genome graph. Offline mode supported via --offline --no-pin.
+   * Ingest population-level variant frequency data from gnomAD or ClinVar reference sources into a new VariantRecord.
    */
   export interface Params {
+    readonly altAllele?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chromosome: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endPosition?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly ensemblId: ActionParam.PrimitiveType<'string'>;
-
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly geneSymbol: ActionParam.PrimitiveType<'string'>;
+    readonly gnomadFrequency?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReference?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startPosition?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly position: ActionParam.PrimitiveType<'integer'>;
+
+    readonly refAllele?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rsId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace ingestReferenceEvidence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest public reference gene evidence from GO, Reactome, or ClinVar sources into the genome graph. Offline mode supported via --offline --no-pin.
+     * Ingest population-level variant frequency data from gnomAD or ClinVar reference sources into a new VariantRecord.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestReferenceEvidence.Params,
@@ -140,33 +164,36 @@ export namespace ingestReferenceEvidence {
 }
 
 /**
- * Ingest public reference gene evidence from GO, Reactome, or ClinVar sources into the genome graph. Offline mode supported via --offline --no-pin.
+ * Ingest population-level variant frequency data from gnomAD or ClinVar reference sources into a new VariantRecord.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [altAllele]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} chromosome
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} [endPosition]
- * @param {ActionParam.PrimitiveType<"string">} ensemblId
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} geneSymbol
+ * @param {ActionParam.PrimitiveType<"double">} [gnomadFrequency]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReference]
- * @param {ActionParam.PrimitiveType<"integer">} [startPosition]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} position
+ * @param {ActionParam.PrimitiveType<"string">} [refAllele]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} rsId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestReferenceEvidence extends ActionDefinition<ingestReferenceEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestReferenceEvidence';
-    description: 'Ingest public reference gene evidence from GO, Reactome, or ClinVar sources into the genome graph. Offline mode supported via --offline --no-pin.';
+    description: 'Ingest population-level variant frequency data from gnomAD or ClinVar reference sources into a new VariantRecord.';
     displayName: 'Ingest Reference Evidence';
     modifiedEntities: {
-      GeneNode: {
+      VariantRecord: {
         created: true;
         modified: false;
       };
