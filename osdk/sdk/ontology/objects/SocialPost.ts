@@ -17,29 +17,37 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
-    | 'content'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublic'
-    | 'postId'
-    | 'state'
+    | 'ontologyVerificationState'
+    | 'postState'
+    | 'repositoryAnchorId'
+    | 'transitionCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly publicationRecords: PublicationRecord.ObjectSet;
+    readonly referencedPublications: PublicationRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Content'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly content: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +81,27 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublic'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublic: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'PostState'
      */
-    readonly postId: $PropType['string'] | undefined;
+    readonly postState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'State'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly state: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransitionCount'
+     */
+    readonly transitionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     strictProps: SocialPost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPost';
-    description: 'A state-machine-managed public communication artifact emitted by the rasen social cell.';
+    description: 'A state-machine-governed social observation post managed by the rasen.methods.social pipeline.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publicationRecords: $ObjectMetadata.Link<PublicationRecord, true>;
+      referencedPublications: $ObjectMetadata.Link<PublicationRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +168,15 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Content'
+       *   display name: 'CanonicalTargetId'
        */
-      content: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +210,27 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublic'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'PostState'
        */
-      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      postState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'State'
+       *   display name: 'RepositoryAnchorId'
        */
-      state: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransitionCount'
+       */
+      transitionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

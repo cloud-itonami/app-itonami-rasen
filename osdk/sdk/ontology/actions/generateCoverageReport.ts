@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCoverageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coveragePercent: {
-      displayName: 'CoveragePercent';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    coveredBases: {
+      displayName: 'CoveredBases';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,6 +53,12 @@ export namespace generateCoverageReport {
       nullable: true;
       type: 'timestamp';
     };
+    geneSymbol: {
+      displayName: 'GeneSymbol';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -56,26 +68,26 @@ export namespace generateCoverageReport {
     meanDepth: {
       displayName: 'MeanDepth';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
-    regionEnd: {
-      displayName: 'RegionEnd';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    regionStart: {
-      displayName: 'RegionStart';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    reportId: {
-      displayName: 'ReportId';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalBases: {
+      displayName: 'TotalBases';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +104,12 @@ export namespace generateCoverageReport {
   };
 
   /**
-   * Generate a sequencing coverage report for a specified genomic region using rasen.methods.coverage_report.
+   * Produce a new CoverageReport for a gene region using aggregate sequencing depth metrics.
    */
   export interface Params {
-    readonly coveragePercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coveredBases: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +121,17 @@ export namespace generateCoverageReport {
 
     readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly geneSymbol: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly meanDepth?: ActionParam.PrimitiveType<'double'> | null;
+    readonly meanDepth: ActionParam.PrimitiveType<'double'>;
 
-    readonly regionEnd: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regionStart: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly totalBases?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace generateCoverageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a sequencing coverage report for a specified genomic region using rasen.methods.coverage_report.
+     * Produce a new CoverageReport for a gene region using aggregate sequencing depth metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCoverageReport.Params,
@@ -140,30 +156,32 @@ export namespace generateCoverageReport {
 }
 
 /**
- * Generate a sequencing coverage report for a specified genomic region using rasen.methods.coverage_report.
+ * Produce a new CoverageReport for a gene region using aggregate sequencing depth metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [coveragePercent]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} coveredBases
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} geneSymbol
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [meanDepth]
- * @param {ActionParam.PrimitiveType<"integer">} regionEnd
- * @param {ActionParam.PrimitiveType<"integer">} regionStart
- * @param {ActionParam.PrimitiveType<"string">} reportId
+ * @param {ActionParam.PrimitiveType<"double">} meanDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [totalBases]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateCoverageReport extends ActionDefinition<generateCoverageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCoverageReport';
-    description: 'Generate a sequencing coverage report for a specified genomic region using rasen.methods.coverage_report.';
+    description: 'Produce a new CoverageReport for a gene region using aggregate sequencing depth metrics.';
     displayName: 'Generate Coverage Report';
     modifiedEntities: {
       CoverageReport: {

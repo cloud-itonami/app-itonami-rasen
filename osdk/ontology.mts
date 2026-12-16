@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-rasen under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objGeneNode = defineObject({
   apiName: "GeneNode",
   displayName: "Gene Node",
   pluralDisplayName: "Gene Nodes",
-  description: "A public reference gene entry in the aggregate genome graph, sourced from GO, Reactome, or ClinVar reference sets.",
+  description: "A reference gene entry in the aggregate genetics graph, sourced from GO, Reactome, or ClinVar reference evidence.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,13 +137,15 @@ export const objGeneNode = defineObject({
     geneSymbol: str(),
     ensemblId: str(),
     chromosome: str(),
-    startPosition: int(),
-    endPosition: int(),
-    isReference: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    geneLength: int(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +155,7 @@ export const objVariantRecord = defineObject({
   apiName: "VariantRecord",
   displayName: "Variant Record",
   pluralDisplayName: "Variant Records",
-  description: "A public aggregate variant entry with population-level frequency data, never linked to individual genotypes.",
+  description: "A population-level variant observation with aggregate frequency data; never linked to individual genotypes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -121,10 +167,13 @@ export const objVariantRecord = defineObject({
     refAllele: str(),
     altAllele: str(),
     gnomadFrequency: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,22 +183,24 @@ export const objCoverageReport = defineObject({
   apiName: "CoverageReport",
   displayName: "Coverage Report",
   pluralDisplayName: "Coverage Reports",
-  description: "A sequencing coverage summary report produced by rasen.methods.coverage_report for public reference regions.",
+  description: "Aggregate sequencing coverage metrics for a gene region, produced by the rasen.methods.coverage_report pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reportId: str(),
-    regionStart: int(),
-    regionEnd: int(),
+    geneSymbol: str(),
     meanDepth: dbl(),
-    coveragePercent: dbl(),
+    coveredBases: int(),
+    totalBases: int(),
     generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,7 +210,7 @@ export const objLedgerShard = defineObject({
   apiName: "LedgerShard",
   displayName: "Ledger Shard",
   pluralDisplayName: "Ledger Shards",
-  description: "An immutable shard of the append-only datom ledger used for genome-graph provenance tracking.",
+  description: "An immutable datom ledger shard containing append-only observation records, archived via shard_archive.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -167,13 +218,15 @@ export const objLedgerShard = defineObject({
     entityId: str(),
     shardIndex: int(),
     datomCount: int(),
-    contentHash: str(),
-    isArchived: bool(),
-    archivedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    contentDigest: str(),
+    archived: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +236,22 @@ export const objPublicationRecord = defineObject({
   apiName: "PublicationRecord",
   displayName: "Publication Record",
   pluralDisplayName: "Publication Records",
-  description: "A record of a published aggregate-genetics artifact, gated by Council and operator approval.",
+  description: "A governed publication artifact produced by kotobase_publish, tracking egress posture and approval state.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    publicationId: str(),
-    kotobaseRef: str(),
-    cid: str(),
-    isApproved: bool(),
-    approvedBy: str(),
+    publicationCid: str(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    artifactType: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,27 +261,29 @@ export const objSocialPost = defineObject({
   apiName: "SocialPost",
   displayName: "Social Post",
   pluralDisplayName: "Social Posts",
-  description: "A state-machine-managed public communication artifact emitted by the rasen social cell.",
+  description: "A state-machine-governed social observation post managed by the rasen.methods.social pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    postId: str(),
-    content: str(),
-    state: str(),
-    isPublic: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    postState: str(),
+    contentDigest: str(),
+    transitionCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGeneHasVariant = defineLink({
-  apiName: "geneHasVariant",
+export const linkGeneNodeHasVariant = defineLink({
+  apiName: "geneNodeHasVariant",
   one: {
     object: objGeneNode,
     metadata: {
@@ -250,10 +305,10 @@ export const linkGeneHasVariant = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkVariantHasCoverage = defineLink({
-  apiName: "variantHasCoverage",
+export const linkGeneNodeHasCoverage = defineLink({
+  apiName: "geneNodeHasCoverage",
   one: {
-    object: objVariantRecord,
+    object: objGeneNode,
     metadata: {
       apiName: "coverageReports",
       displayName: "coverageReports",
@@ -264,17 +319,17 @@ export const linkVariantHasCoverage = defineLink({
   toMany: {
     object: objCoverageReport,
     metadata: {
-      apiName: "variantRecord",
-      displayName: "variantRecord",
-      pluralDisplayName: "variantRecord",
+      apiName: "geneNode",
+      displayName: "geneNode",
+      pluralDisplayName: "geneNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLedgerShardContainsDatom = defineLink({
-  apiName: "ledgerShardContainsDatom",
+export const linkLedgerShardContainsPublication = defineLink({
+  apiName: "ledgerShardContainsPublication",
   one: {
     object: objLedgerShard,
     metadata: {
@@ -296,14 +351,14 @@ export const linkLedgerShardContainsDatom = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPublicationReferencesGene = defineLink({
-  apiName: "publicationReferencesGene",
+export const linkPublicationRecordReferencesGene = defineLink({
+  apiName: "publicationRecordReferencesGene",
   one: {
     object: objPublicationRecord,
     metadata: {
-      apiName: "geneNodes",
-      displayName: "geneNodes",
-      pluralDisplayName: "geneNodes",
+      apiName: "referencedGeneNodes",
+      displayName: "referencedGeneNodes",
+      pluralDisplayName: "referencedGeneNodes",
       visibility: "NORMAL",
     },
   },
@@ -324,9 +379,9 @@ export const linkSocialPostReferencesPublication = defineLink({
   one: {
     object: objSocialPost,
     metadata: {
-      apiName: "publicationRecords",
-      displayName: "publicationRecords",
-      pluralDisplayName: "publicationRecords",
+      apiName: "referencedPublications",
+      displayName: "referencedPublications",
+      pluralDisplayName: "referencedPublications",
       visibility: "NORMAL",
     },
   },
@@ -342,36 +397,63 @@ export const linkSocialPostReferencesPublication = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionIngestReferenceEvidence = defineCreateObjectAction({
-  objectType: objGeneNode,
-  apiName: "ingest-reference-evidence",
-  displayName: "Ingest Reference Evidence",
-  description: "Ingest public reference gene evidence from GO, Reactome, or ClinVar sources into the genome graph. Offline mode supported via --offline --no-pin.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    geneSymbol: reqStr(),
-    ensemblId: reqStr(),
-    chromosome: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "rasenGenomeObservationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "rasenGenomeObservationGovernedRecords",
+      displayName: "rasenGenomeObservationGovernedRecords",
+      pluralDisplayName: "rasenGenomeObservationGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objGeneNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionEmitDatomLedger = defineCreateObjectAction({
-  objectType: objLedgerShard,
-  apiName: "emit-datom-ledger",
-  displayName: "Emit Datom Ledger Entry",
-  description: "Emit a new datom entry into the append-only ledger shard for genome-graph provenance tracking.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "rasenGenomeObservationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "rasenGenomeObservationDomainItems",
+      displayName: "rasenGenomeObservationDomainItems",
+      pluralDisplayName: "rasenGenomeObservationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGeneNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionIngestReferenceEvidence = defineCreateObjectAction({
+  objectType: objVariantRecord,
+  apiName: "ingest-reference-evidence",
+  displayName: "Ingest Reference Evidence",
+  description: "Ingest population-level variant frequency data from gnomAD or ClinVar reference sources into a new VariantRecord.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    shardIndex: reqInt(),
-    datomCount: reqInt(),
-    contentHash: reqStr(),
+    rsId: reqStr(),
+    chromosome: reqStr(),
+    position: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,51 +466,13 @@ export const actionArchiveLedgerShard = defineCreateObjectAction({
   objectType: objLedgerShard,
   apiName: "archive-ledger-shard",
   displayName: "Archive Ledger Shard",
-  description: "Archive a completed ledger shard to cold storage, computing and recording its content hash.",
+  description: "Mark a LedgerShard as archived after its datoms have been committed to the immutable ledger.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     shardIndex: reqInt(),
     datomCount: reqInt(),
-    contentHash: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishKotobaseArtifact = defineCreateObjectAction({
-  objectType: objPublicationRecord,
-  apiName: "publish-kotobase-artifact",
-  displayName: "Publish KotobaBase Artifact",
-  description: "Publish an aggregate-genetics artifact to KotobaBase, gated by Council and operator approval.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    publicationId: reqStr(),
-    kotobaseRef: reqStr(),
-    cid: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionTransitionSocialPostState = defineCreateObjectAction({
-  objectType: objSocialPost,
-  apiName: "transition-social-post-state",
-  displayName: "Transition Social Post State",
-  description: "Advance a social post through its state machine: draft → pending → published → archived.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    postId: reqStr(),
-    content: reqStr(),
-    state: reqStr(),
+    contentDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -441,13 +485,70 @@ export const actionGenerateCoverageReport = defineCreateObjectAction({
   objectType: objCoverageReport,
   apiName: "generate-coverage-report",
   displayName: "Generate Coverage Report",
-  description: "Generate a sequencing coverage report for a specified genomic region using rasen.methods.coverage_report.",
+  description: "Produce a new CoverageReport for a gene region using aggregate sequencing depth metrics.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportId: reqStr(),
-    regionStart: reqInt(),
-    regionEnd: reqInt(),
+    geneSymbol: reqStr(),
+    meanDepth: reqDbl(),
+    coveredBases: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishKotobaseArtifact = defineCreateObjectAction({
+  objectType: objPublicationRecord,
+  apiName: "publish-kotobase-artifact",
+  displayName: "Publish Kotobase Artifact",
+  description: "Create a PublicationRecord for a validated Kotobase artifact with egress posture and validation digest binding.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    publicationCid: reqStr(),
+    publishedAt: reqTs(),
+    artifactType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTransitionSocialPostState = defineCreateObjectAction({
+  objectType: objSocialPost,
+  apiName: "transition-social-post-state",
+  displayName: "Transition Social Post State",
+  description: "Advance a SocialPost through its state machine via governed transition rules.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    postState: reqStr(),
+    contentDigest: reqStr(),
+    transitionCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEmitDatomLedger = defineCreateObjectAction({
+  objectType: objLedgerShard,
+  apiName: "emit-datom-ledger",
+  displayName: "Emit Datom Ledger",
+  description: "Create a new LedgerShard containing emitted datoms from observation pipelines.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    shardIndex: reqInt(),
+    datomCount: reqInt(),
+    contentDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

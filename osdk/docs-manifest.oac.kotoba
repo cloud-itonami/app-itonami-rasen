@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-rasen
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.rasengenomeobservation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-rasen")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 558)
+    (:md/sha256 "fede6ac3c8e2dd547d0a89941cd550fa5b1ae9cb7b8ca2505cff4a367610c20f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1217)
+    (:md/sha256 "4bcc26bb44a93cade0fd46e6286a6ebd51d5ccfa293be813a7ef9c234841ff40"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1140)
+    (:md/sha256 "a9b05c39136a863b83c21f803aed9b61e5d5ac6338a197c589992ee8dbed132f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/profiles/rasen-genome/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 5941)
+    (:md/sha256 "6d4b8e5bcf65d07b0ee328e5c029a16e33707406de3874ff03852c98d2e31aa6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 3600)
+    (:md/sha256 "1a67a78cc42de9d2fce665d7c834096be8cb930c2cc4efbacc44bdb41b702992"))
+
+)

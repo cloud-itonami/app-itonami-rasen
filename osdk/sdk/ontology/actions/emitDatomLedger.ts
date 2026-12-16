@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitDatomLedger {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    archivedAt: {
-      displayName: 'ArchivedAt';
+    archived: {
+      displayName: 'Archived';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    contentHash: {
-      displayName: 'ContentHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +65,17 @@ export namespace emitDatomLedger {
       nullable: false;
       type: 'string';
     };
-    isArchived: {
-      displayName: 'IsArchived';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     shardIndex: {
       displayName: 'ShardIndex';
@@ -86,12 +98,14 @@ export namespace emitDatomLedger {
   };
 
   /**
-   * Emit a new datom entry into the append-only ledger shard for genome-graph provenance tracking.
+   * Create a new LedgerShard containing emitted datoms from observation pipelines.
    */
   export interface Params {
-    readonly archivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly archived?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,7 +119,9 @@ export namespace emitDatomLedger {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly shardIndex: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +133,7 @@ export namespace emitDatomLedger {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emit a new datom entry into the append-only ledger shard for genome-graph provenance tracking.
+     * Create a new LedgerShard containing emitted datoms from observation pipelines.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitDatomLedger.Params,
@@ -132,21 +148,23 @@ export namespace emitDatomLedger {
 }
 
 /**
- * Emit a new datom entry into the append-only ledger shard for genome-graph provenance tracking.
+ * Create a new LedgerShard containing emitted datoms from observation pipelines.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [archivedAt]
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"boolean">} [archived]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} datomCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} shardIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,8 +172,8 @@ export namespace emitDatomLedger {
 export interface emitDatomLedger extends ActionDefinition<emitDatomLedger.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitDatomLedger';
-    description: 'Emit a new datom entry into the append-only ledger shard for genome-graph provenance tracking.';
-    displayName: 'Emit Datom Ledger Entry';
+    description: 'Create a new LedgerShard containing emitted datoms from observation pipelines.';
+    displayName: 'Emit Datom Ledger';
     modifiedEntities: {
       LedgerShard: {
         created: true;

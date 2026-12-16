@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VariantRecord } from './VariantRecord.js';
+import type { GeneNode } from './GeneNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,39 @@ import type {
 
 export namespace CoverageReport {
   export type PropertyKeys =
-    | 'coveragePercent'
+    | 'canonicalTargetId'
+    | 'coveredBases'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'generatedAt'
+    | 'geneSymbol'
     | 'governanceStatus'
     | 'meanDepth'
-    | 'regionEnd'
-    | 'regionStart'
-    | 'reportId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalBases'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly variantRecord: $SingleLinkAccessor<VariantRecord>;
+    readonly geneNode: $SingleLinkAccessor<GeneNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoveragePercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coveragePercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoveredBases'
+     */
+    readonly coveredBases: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +83,12 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
+     *   display name: 'GeneSymbol'
+     */
+    readonly geneSymbol: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -87,21 +101,21 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
-     *   display name: 'RegionEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionEnd: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionStart: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'TotalBases'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly totalBases: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     strictProps: CoverageReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageReport';
-    description: 'A sequencing coverage summary report produced by rasen.methods.coverage_report for public reference regions.';
+    description: 'Aggregate sequencing coverage metrics for a gene region, produced by the rasen.methods.coverage_report pipeline.';
     displayName: 'Coverage Report';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      variantRecord: $ObjectMetadata.Link<VariantRecord, false>;
+      geneNode: $ObjectMetadata.Link<GeneNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,15 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoveragePercent'
+       *   display name: 'CanonicalTargetId'
        */
-      coveragePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoveredBases'
+       */
+      coveredBases: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +224,12 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneSymbol'
+       */
+      geneSymbol: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,21 +242,21 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegionEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      regionEnd: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionStart: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'TotalBases'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      totalBases: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

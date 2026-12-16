@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-rasen" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-rasen-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.rasengenomeobservation" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiRasen" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Rasen Public Aggregate Genetics Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the rasen actor as a public aggregate-genetics observation organ that ingests, analyzes, and publishes population-level genomic evidence without storing individual genotypes." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Rasen Genome Observation Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Public aggregate-genetics observation ontology for the Rasen actor, governing gene nodes, variant records, coverage reports, ledger shards, publication records, and social posts within the Tamaki arti" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "rasenGenomeObservationToRepositoryAnchor",
+    "fromObject": "GeneNode",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "rasenGenomeObservationToCanonicalParent",
+    "fromObject": "GeneNode",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
 export const SDK_PACKAGE_NAME = "@itonami/rasen-genome-observation-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -26,15 +48,15 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
 } as const;
 export const ACTION_BINDINGS = {
   "ingest-reference-evidence": {
-    "objectType": "GeneNode",
-    "primaryKey": "entityId"
-  },
-  "emit-datom-ledger": {
-    "objectType": "LedgerShard",
+    "objectType": "VariantRecord",
     "primaryKey": "entityId"
   },
   "archive-ledger-shard": {
     "objectType": "LedgerShard",
+    "primaryKey": "entityId"
+  },
+  "generate-coverage-report": {
+    "objectType": "CoverageReport",
     "primaryKey": "entityId"
   },
   "publish-kotobase-artifact": {
@@ -45,8 +67,8 @@ export const ACTION_BINDINGS = {
     "objectType": "SocialPost",
     "primaryKey": "entityId"
   },
-  "generate-coverage-report": {
-    "objectType": "CoverageReport",
+  "emit-datom-ledger": {
+    "objectType": "LedgerShard",
     "primaryKey": "entityId"
   }
 } as const;

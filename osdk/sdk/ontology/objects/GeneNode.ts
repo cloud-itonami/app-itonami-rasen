@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VariantRecord } from './VariantRecord.js';
+import type { CoverageReport } from './CoverageReport.js';
 import type { PublicationRecord } from './PublicationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +21,37 @@ import type {
 
 export namespace GeneNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chromosome'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endPosition'
     | 'ensemblId'
     | 'entityId'
     | 'executionMode'
+    | 'geneLength'
     | 'geneSymbol'
     | 'governanceStatus'
-    | 'isReference'
-    | 'startPosition'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coverageReports: CoverageReport.ObjectSet;
     readonly publicationRecord: $SingleLinkAccessor<PublicationRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly variantRecords: VariantRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +73,6 @@ export namespace GeneNode {
     /**
      *   property status: active
      *
-     *   display name: 'EndPosition'
-     */
-    readonly endPosition: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EnsemblId'
      */
     readonly ensemblId: $PropType['string'] | undefined;
@@ -83,6 +91,12 @@ export namespace GeneNode {
     /**
      *   property status: active
      *
+     *   display name: 'GeneLength'
+     */
+    readonly geneLength: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GeneSymbol'
      */
     readonly geneSymbol: $PropType['string'] | undefined;
@@ -95,15 +109,21 @@ export namespace GeneNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsReference'
+     *   display name: 'LastUpdated'
      */
-    readonly isReference: $PropType['boolean'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartPosition'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startPosition: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +166,7 @@ export interface GeneNode extends $ObjectTypeDefinition {
     strictProps: GeneNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GeneNode';
-    description: 'A public reference gene entry in the aggregate genome graph, sourced from GO, Reactome, or ClinVar reference sets.';
+    description: 'A reference gene entry in the aggregate genetics graph, sourced from GO, Reactome, or ClinVar reference evidence.';
     displayName: 'Gene Node';
     icon: {
       type: 'blueprint';
@@ -155,19 +175,28 @@ export interface GeneNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coverageReports: $ObjectMetadata.Link<CoverageReport, true>;
       publicationRecord: $ObjectMetadata.Link<PublicationRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       variantRecords: $ObjectMetadata.Link<VariantRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +218,6 @@ export interface GeneNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndPosition'
-       */
-      endPosition: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EnsemblId'
        */
       ensemblId: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,6 +236,12 @@ export interface GeneNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneLength'
+       */
+      geneLength: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GeneSymbol'
        */
       geneSymbol: $PropertyDef<'string', 'nullable', 'single'>;
@@ -225,15 +254,21 @@ export interface GeneNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReference'
+       *   display name: 'LastUpdated'
        */
-      isReference: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartPosition'
+       *   display name: 'OntologyVerificationState'
        */
-      startPosition: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

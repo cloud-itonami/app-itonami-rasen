@@ -19,23 +19,23 @@ import type {
 
 export namespace PublicationRecord {
   export type PropertyKeys =
-    | 'approvedBy'
-    | 'cid'
+    | 'artifactType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'kotobaseRef'
-    | 'publicationId'
+    | 'ontologyVerificationState'
+    | 'publicationCid'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly geneNodes: GeneNode.ObjectSet;
     readonly ledgerShard: $SingleLinkAccessor<LedgerShard>;
+    readonly referencedGeneNodes: GeneNode.ObjectSet;
     readonly socialPost: $SingleLinkAccessor<SocialPost>;
   }
 
@@ -43,15 +43,15 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedBy'
+     *   display name: 'ArtifactType'
      */
-    readonly approvedBy: $PropType['string'] | undefined;
+    readonly artifactType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Cid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +85,27 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KotobaseRef'
+     *   display name: 'PublicationCid'
      */
-    readonly kotobaseRef: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PublicationId'
-     */
-    readonly publicationId: $PropType['string'] | undefined;
+    readonly publicationCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +148,7 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     strictProps: PublicationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublicationRecord';
-    description: 'A record of a published aggregate-genetics artifact, gated by Council and operator approval.';
+    description: 'A governed publication artifact produced by kotobase_publish, tracking egress posture and approval state.';
     displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
@@ -157,14 +157,14 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      geneNodes: $ObjectMetadata.Link<GeneNode, true>;
       ledgerShard: $ObjectMetadata.Link<LedgerShard, false>;
+      referencedGeneNodes: $ObjectMetadata.Link<GeneNode, true>;
       socialPost: $ObjectMetadata.Link<SocialPost, false>;
     };
     pluralDisplayName: '';
@@ -174,15 +174,15 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedBy'
+       *   display name: 'ArtifactType'
        */
-      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Cid'
+       *   display name: 'CanonicalTargetId'
        */
-      cid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +216,27 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KotobaseRef'
+       *   display name: 'PublicationCid'
        */
-      kotobaseRef: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PublicationId'
-       */
-      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "archive-ledger-shard": {
       "apiName": "archive-ledger-shard",
-      "description": "Archive a completed ledger shard to cold storage, computing and recording its content hash.",
+      "description": "Mark a LedgerShard as archived after its datoms have been committed to the immutable ledger.",
       "displayName": "Archive Ledger Shard",
       "operations": [
         {
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "archivedAt": {
+        "archived": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ArchivedAt",
+          "displayName": "Archived",
           "required": false,
           "typeClasses": []
         },
-        "contentHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentHash",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -127,12 +136,21 @@
             }
           }
         },
-        "isArchived": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsArchived",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,8 +187,8 @@
     },
     "emit-datom-ledger": {
       "apiName": "emit-datom-ledger",
-      "description": "Emit a new datom entry into the append-only ledger shard for genome-graph provenance tracking.",
-      "displayName": "Emit Datom Ledger Entry",
+      "description": "Create a new LedgerShard containing emitted datoms from observation pipelines.",
+      "displayName": "Emit Datom Ledger",
       "operations": [
         {
           "objectTypeApiName": "LedgerShard",
@@ -178,21 +196,30 @@
         }
       ],
       "parameters": {
-        "archivedAt": {
+        "archived": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ArchivedAt",
+          "displayName": "Archived",
           "required": false,
           "typeClasses": []
         },
-        "contentHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentHash",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -294,12 +321,21 @@
             }
           }
         },
-        "isArchived": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsArchived",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "generate-coverage-report": {
       "apiName": "generate-coverage-report",
-      "description": "Generate a sequencing coverage report for a specified genomic region using rasen.methods.coverage_report.",
+      "description": "Produce a new CoverageReport for a gene region using aggregate sequencing depth metrics.",
       "displayName": "Generate Coverage Report",
       "operations": [
         {
@@ -345,13 +381,22 @@
         }
       ],
       "parameters": {
-        "coveragePercent": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CoveragePercent",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "coveredBases": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CoveredBases",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -407,6 +452,15 @@
               }
             }
           }
+        },
+        "geneSymbol": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GeneSymbol",
+          "required": true,
+          "typeClasses": []
         },
         "generatedAt": {
           "dataType": {
@@ -458,34 +512,34 @@
           },
           "description": "",
           "displayName": "MeanDepth",
-          "required": false,
-          "typeClasses": []
-        },
-        "regionEnd": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RegionEnd",
           "required": true,
           "typeClasses": []
         },
-        "regionStart": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RegionStart",
-          "required": true,
-          "typeClasses": []
-        },
-        "reportId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalBases": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalBases",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,15 +566,33 @@
     },
     "ingest-reference-evidence": {
       "apiName": "ingest-reference-evidence",
-      "description": "Ingest public reference gene evidence from GO, Reactome, or ClinVar sources into the genome graph. Offline mode supported via --offline --no-pin.",
+      "description": "Ingest population-level variant frequency data from gnomAD or ClinVar reference sources into a new VariantRecord.",
       "displayName": "Ingest Reference Evidence",
       "operations": [
         {
-          "objectTypeApiName": "GeneNode",
+          "objectTypeApiName": "VariantRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "altAllele": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AltAllele",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chromosome": {
           "dataType": {
             "type": "string"
@@ -548,24 +620,6 @@
           "required": true,
           "typeClasses": []
         },
-        "endPosition": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EndPosition",
-          "required": false,
-          "typeClasses": []
-        },
-        "ensemblId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnsemblId",
-          "required": true,
-          "typeClasses": []
-        },
         "entityId": {
           "dataType": {
             "type": "string"
@@ -602,13 +656,13 @@
             }
           }
         },
-        "geneSymbol": {
+        "gnomadFrequency": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "GeneSymbol",
-          "required": true,
+          "displayName": "GnomadFrequency",
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -646,22 +700,49 @@
             }
           }
         },
-        "isReference": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsReference",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "startPosition": {
+        "position": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "StartPosition",
+          "displayName": "Position",
+          "required": true,
+          "typeClasses": []
+        },
+        "refAllele": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RefAllele",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rsId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RsId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,8 +769,8 @@
     },
     "publish-kotobase-artifact": {
       "apiName": "publish-kotobase-artifact",
-      "description": "Publish an aggregate-genetics artifact to KotobaBase, gated by Council and operator approval.",
-      "displayName": "Publish KotobaBase Artifact",
+      "description": "Create a PublicationRecord for a validated Kotobase artifact with egress posture and validation digest binding.",
+      "displayName": "Publish Kotobase Artifact",
       "operations": [
         {
           "objectTypeApiName": "PublicationRecord",
@@ -697,22 +778,22 @@
         }
       ],
       "parameters": {
-        "approvedBy": {
+        "artifactType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovedBy",
-          "required": false,
+          "displayName": "ArtifactType",
+          "required": true,
           "typeClasses": []
         },
-        "cid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Cid",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -804,30 +885,21 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "kotobaseRef": {
+        "publicationCid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KotobaseRef",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationId",
+          "displayName": "PublicationCid",
           "required": true,
           "typeClasses": []
         },
@@ -837,6 +909,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -864,7 +945,7 @@
     },
     "transition-social-post-state": {
       "apiName": "transition-social-post-state",
-      "description": "Advance a social post through its state machine: draft → pending → published → archived.",
+      "description": "Advance a SocialPost through its state machine via governed transition rules.",
       "displayName": "Transition Social Post State",
       "operations": [
         {
@@ -873,12 +954,21 @@
         }
       ],
       "parameters": {
-        "content": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Content",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -971,30 +1061,39 @@
             }
           }
         },
-        "isPublic": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsPublic",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "postId": {
+        "postState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostId",
+          "displayName": "PostState",
           "required": true,
           "typeClasses": []
         },
-        "state": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "transitionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TransitionCount",
           "required": true,
           "typeClasses": []
         },
@@ -1023,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-rasen under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,12 +1233,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "variantRecord",
+          "apiName": "geneNode",
           "cardinality": "ONE",
-          "displayName": "variantRecord",
+          "displayName": "geneNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VariantRecord.variant-has-coverage.CoverageReport",
-          "objectTypeApiName": "VariantRecord",
+          "linkTypeRid": "ri.GeneNode.gene-node-has-coverage.CoverageReport",
+          "objectTypeApiName": "GeneNode",
           "status": "ACTIVE"
         }
       ],
@@ -1155,7 +1246,7 @@
         "aliases": [],
         "apiName": "CoverageReport",
         "datasources": [],
-        "description": "A sequencing coverage summary report produced by rasen.methods.coverage_report for public reference regions.",
+        "description": "Aggregate sequencing coverage metrics for a gene region, produced by the rasen.methods.coverage_report pipeline.",
         "displayName": "Coverage Report",
         "icon": {
           "color": "#2D72D2",
@@ -1165,12 +1256,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coveragePercent": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CoveragePercent",
-            "rid": "ri.CoverageReport.coveragePercent",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coveredBases": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CoveredBases",
+            "rid": "ri.CoverageReport.coveredBases",
             "status": {
               "type": "active"
             },
@@ -1225,6 +1328,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "geneSymbol": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GeneSymbol",
+            "rid": "ri.CoverageReport.geneSymbol",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "generatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1261,36 +1376,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionEnd": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RegionEnd",
-            "rid": "ri.CoverageReport.regionEnd",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "regionStart": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RegionStart",
-            "rid": "ri.CoverageReport.regionStart",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reportId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.CoverageReport.reportId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalBases": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalBases",
+            "rid": "ri.CoverageReport.totalBases",
             "status": {
               "type": "active"
             },
@@ -1331,7 +1446,7 @@
     "GeneNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1343,8 +1458,16 @@
           "apiName": "variantRecords",
           "cardinality": "MANY",
           "displayName": "variantRecords",
-          "linkTypeRid": "ri.GeneNode.gene-has-variant.VariantRecord",
+          "linkTypeRid": "ri.GeneNode.gene-node-has-variant.VariantRecord",
           "objectTypeApiName": "VariantRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coverageReports",
+          "cardinality": "MANY",
+          "displayName": "coverageReports",
+          "linkTypeRid": "ri.GeneNode.gene-node-has-coverage.CoverageReport",
+          "objectTypeApiName": "CoverageReport",
           "status": "ACTIVE"
         },
         {
@@ -1352,8 +1475,26 @@
           "cardinality": "ONE",
           "displayName": "publicationRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PublicationRecord.publication-references-gene.GeneNode",
+          "linkTypeRid": "ri.PublicationRecord.publication-record-references-gene.GeneNode",
           "objectTypeApiName": "PublicationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rasen-genome-observation-to-repository-anchor.GeneNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rasen-genome-observation-to-canonical-parent.GeneNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1361,7 +1502,7 @@
         "aliases": [],
         "apiName": "GeneNode",
         "datasources": [],
-        "description": "A public reference gene entry in the aggregate genome graph, sourced from GO, Reactome, or ClinVar reference sets.",
+        "description": "A reference gene entry in the aggregate genetics graph, sourced from GO, Reactome, or ClinVar reference evidence.",
         "displayName": "Gene Node",
         "icon": {
           "color": "#2D72D2",
@@ -1371,6 +1512,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GeneNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chromosome": {
             "dataType": {
               "type": "string"
@@ -1401,18 +1554,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GeneNode.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "endPosition": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EndPosition",
-            "rid": "ri.GeneNode.endPosition",
             "status": {
               "type": "active"
             },
@@ -1455,6 +1596,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "geneLength": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GeneLength",
+            "rid": "ri.GeneNode.geneLength",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "geneSymbol": {
             "dataType": {
               "type": "string"
@@ -1479,24 +1632,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReference": {
+          "lastUpdated": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsReference",
-            "rid": "ri.GeneNode.isReference",
+            "displayName": "LastUpdated",
+            "rid": "ri.GeneNode.lastUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startPosition": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "StartPosition",
-            "rid": "ri.GeneNode.startPosition",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GeneNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GeneNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1537,7 +1702,7 @@
     "LedgerShard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1549,7 +1714,7 @@
           "apiName": "publicationRecords",
           "cardinality": "MANY",
           "displayName": "publicationRecords",
-          "linkTypeRid": "ri.LedgerShard.ledger-shard-contains-datom.PublicationRecord",
+          "linkTypeRid": "ri.LedgerShard.ledger-shard-contains-publication.PublicationRecord",
           "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
         }
@@ -1558,7 +1723,7 @@
         "aliases": [],
         "apiName": "LedgerShard",
         "datasources": [],
-        "description": "An immutable shard of the append-only datom ledger used for genome-graph provenance tracking.",
+        "description": "An immutable datom ledger shard containing append-only observation records, archived via shard_archive.",
         "displayName": "Ledger Shard",
         "icon": {
           "color": "#2D72D2",
@@ -1568,24 +1733,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "archivedAt": {
+          "archived": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "ArchivedAt",
-            "rid": "ri.LedgerShard.archivedAt",
+            "displayName": "Archived",
+            "rid": "ri.LedgerShard.archived",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contentHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.LedgerShard.contentHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LedgerShard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.LedgerShard.contentDigest",
             "status": {
               "type": "active"
             },
@@ -1664,12 +1841,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isArchived": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsArchived",
-            "rid": "ri.LedgerShard.isArchived",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LedgerShard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LedgerShard.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1722,7 +1911,7 @@
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1735,15 +1924,15 @@
           "cardinality": "ONE",
           "displayName": "ledgerShard",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LedgerShard.ledger-shard-contains-datom.PublicationRecord",
+          "linkTypeRid": "ri.LedgerShard.ledger-shard-contains-publication.PublicationRecord",
           "objectTypeApiName": "LedgerShard",
           "status": "ACTIVE"
         },
         {
-          "apiName": "geneNodes",
+          "apiName": "referencedGeneNodes",
           "cardinality": "MANY",
-          "displayName": "geneNodes",
-          "linkTypeRid": "ri.PublicationRecord.publication-references-gene.GeneNode",
+          "displayName": "referencedGeneNodes",
+          "linkTypeRid": "ri.PublicationRecord.publication-record-references-gene.GeneNode",
           "objectTypeApiName": "GeneNode",
           "status": "ACTIVE"
         },
@@ -1761,7 +1950,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "A record of a published aggregate-genetics artifact, gated by Council and operator approval.",
+        "description": "A governed publication artifact produced by kotobase_publish, tracking egress posture and approval state.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1771,24 +1960,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvedBy": {
+          "artifactType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovedBy",
-            "rid": "ri.PublicationRecord.approvedBy",
+            "displayName": "ArtifactType",
+            "rid": "ri.PublicationRecord.artifactType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Cid",
-            "rid": "ri.PublicationRecord.cid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1855,36 +2044,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.PublicationRecord.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kotobaseRef": {
+          "publicationCid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KotobaseRef",
-            "rid": "ri.PublicationRecord.kotobaseRef",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationId",
-            "rid": "ri.PublicationRecord.publicationId",
+            "displayName": "PublicationCid",
+            "rid": "ri.PublicationRecord.publicationCid",
             "status": {
               "type": "active"
             },
@@ -1897,6 +2074,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.PublicationRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1937,7 +2126,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1946,9 +2135,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "publicationRecords",
+          "apiName": "referencedPublications",
           "cardinality": "MANY",
-          "displayName": "publicationRecords",
+          "displayName": "referencedPublications",
           "linkTypeRid": "ri.SocialPost.social-post-references-publication.PublicationRecord",
           "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
@@ -1958,7 +2147,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A state-machine-managed public communication artifact emitted by the rasen social cell.",
+        "description": "A state-machine-governed social observation post managed by the rasen.methods.social pipeline.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1968,12 +2157,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "content": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Content",
-            "rid": "ri.SocialPost.content",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.SocialPost.contentDigest",
             "status": {
               "type": "active"
             },
@@ -2040,36 +2241,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublic": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublic",
-            "rid": "ri.SocialPost.isPublic",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "postState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.SocialPost.postId",
+            "displayName": "PostState",
+            "rid": "ri.SocialPost.postState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "state": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "State",
-            "rid": "ri.SocialPost.state",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transitionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TransitionCount",
+            "rid": "ri.SocialPost.transitionCount",
             "status": {
               "type": "active"
             },
@@ -2110,7 +2323,7 @@
     "VariantRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2123,16 +2336,8 @@
           "cardinality": "ONE",
           "displayName": "geneNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GeneNode.gene-has-variant.VariantRecord",
+          "linkTypeRid": "ri.GeneNode.gene-node-has-variant.VariantRecord",
           "objectTypeApiName": "GeneNode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "coverageReports",
-          "cardinality": "MANY",
-          "displayName": "coverageReports",
-          "linkTypeRid": "ri.VariantRecord.variant-has-coverage.CoverageReport",
-          "objectTypeApiName": "CoverageReport",
           "status": "ACTIVE"
         }
       ],
@@ -2140,7 +2345,7 @@
         "aliases": [],
         "apiName": "VariantRecord",
         "datasources": [],
-        "description": "A public aggregate variant entry with population-level frequency data, never linked to individual genotypes.",
+        "description": "A population-level variant observation with aggregate frequency data; never linked to individual genotypes.",
         "displayName": "Variant Record",
         "icon": {
           "color": "#2D72D2",
@@ -2156,6 +2361,18 @@
             },
             "displayName": "AltAllele",
             "rid": "ri.VariantRecord.altAllele",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VariantRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2246,6 +2463,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VariantRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "position": {
             "dataType": {
               "type": "integer"
@@ -2264,6 +2493,18 @@
             },
             "displayName": "RefAllele",
             "rid": "ri.VariantRecord.refAllele",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VariantRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2312,54 +2553,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rasenGenomeObservationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "rasenGenomeObservationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rasen-genome-observation-to-repository-anchor.GeneNode",
+          "objectTypeApiName": "GeneNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rasenGenomeObservationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "rasenGenomeObservationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rasen-genome-observation-to-canonical-parent.GeneNode",
+          "objectTypeApiName": "GeneNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRasen",
-    "description": "Ontology for the rasen actor as a public aggregate-genetics observation organ that ingests, analyzes, and publishes population-level genomic evidence without storing individual genotypes.",
-    "displayName": "Rasen Public Aggregate Genetics Ontology",
+    "description": "Public aggregate-genetics observation ontology for the Rasen actor, governing gene nodes, variant records, coverage reports, ledger shards, publication records, and social posts within the Tamaki arti",
+    "displayName": "Rasen Genome Observation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-rasen-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
